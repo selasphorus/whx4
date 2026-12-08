@@ -156,7 +156,7 @@ class Person extends PostTypeHandler
 		}
 
 		if ( $url ) {
-			$displayName = makeLink( $url, $displayName, get_the_title( $person_id ), null, '_blank' );
+			$displayName = Text::makeLink( $url, $displayName, get_the_title( $person_id ), null, '_blank' );
 		}
 
 		return $displayName;
