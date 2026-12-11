@@ -57,7 +57,7 @@ class MediaDisplay
 		array|string $sources = ['featured_image', 'gallery']
 	): array
 	{
-		$logCtx = ['whx4', 'media'];
+		$logCtx = ['whx4', 'media', 'images'];
 		//Logger::debug("Gallery image selected (ID: $imgID)", null, $logCtx);
 		
 		if ($postID instanceof \WP_Post) {
@@ -73,6 +73,9 @@ class MediaDisplay
         $imgID    = null;
         $imgType  = 'post_image'; // other option: attachment_image
         $imgClass = '';
+        //
+        Logger::debug('postID', $postID, $logCtx);
+        Logger::debug('postType', $postType, $logCtx);
 
         // Expand 'all' shorthand to a full source list
         if ($sources === 'all') {

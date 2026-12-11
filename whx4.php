@@ -270,12 +270,13 @@ function whx4_find_post_image(
     string $format = 'excerpt',
     array|string $sources = ['featured_image', 'gallery']
 ): ?array {
+    //
     $activeSlugs = App::ctx()->getSettingsManager()->getActiveModuleSlugs();
     if (!in_array('media', $activeSlugs, true)) {
         wxc_log("media module not active => abort", null, ['media']);
         return null;
     }
     
-    wxc_log("media module is active => MediaDisplay::findPostImage", null, ['media']);
+    wxc_log("media module is active => MediaDisplay::findPostImage", null, ['media', 'images']);
     return atc\WHx4\Modules\Media\Utils\MediaDisplay::findPostImage($post, $format, $sources);
 }
