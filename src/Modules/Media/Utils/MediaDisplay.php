@@ -74,8 +74,8 @@ class MediaDisplay
         $imgType  = 'post_image'; // other option: attachment_image
         $imgClass = '';
         //
-        Logger::debug('postID', $postID, $logCtx);
-        Logger::debug('postType', $postType, $logCtx);
+        //Logger::debug('postID', $postID, $logCtx);
+        //Logger::debug('postType', $postType, $logCtx);
 
         // Expand 'all' shorthand to a full source list
         if ($sources === 'all') {
@@ -96,7 +96,8 @@ class MediaDisplay
         // --- Sermon author image (archive contexts only) ---
         // If the sermon has 'author_image_for_archive' set, use the author's
         // photo instead of the post's featured image.
-        if (!$imgID && $format !== 'singular' && $postType === 'sermon' && !is_singular('sermon')) {
+        if (!$imgID && $format !== 'singular' && $postType == 'sermon' && !is_singular('sermon')) {
+            Logger::debug('Sermon archive => look for author image.', null, $logCtx);
             if (get_field('author_image_for_archive', $postID)) {
                 $imgID = self::getAuthorImgId($postID);
                 $imgClass .= ' author_img_for_archive';
