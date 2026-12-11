@@ -1143,11 +1143,35 @@ class MediaDisplay
      * Placeholder — implement based on your actual author image field setup.
      *
      * TODO: Implement this properly based on the author image ACF field.
+     * This function previously lived in the sermons module and searched only for the sermon_author meta field value.
+     * This version of the method is transitional, working towards a more generally-useful author id method
      */
     private static function getAuthorImgId(int $postId): ?int
     {
-        // TODO: implement — e.g. return get_field('author_image', $postId)['ID'] ?? null;
-        return null;
+        $imgId = null;
+		$postType = get_post_type($postId);
+		$authorField = null;
+		
+		// Get the author(s)
+		if ( $postType == 'sermon' ) {
+			$authorField = 'sermon_author';
+		}
+		
+		if (!$authorField) {
+			return null;
+		}
+		
+		$authorIds = get_post_meta( $postId, $authorField, true );
+	
+		if ( is_array($authorIds) ) {
+			// Get the author image for the first author with an image
+			foreach ( $authorIds as $authorId ) {
+				$imgId = get_post_thumbnail_id($authorId);
+				if ( $imgId ) { break; }
+			}
+		}
+	
+		return $imgId;		
     }
     
     // =========================================================================
