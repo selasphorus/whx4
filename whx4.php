@@ -101,7 +101,7 @@ add_action('wxc_pre_boot', function() {
         ];
     
         // JS
-        $relJs = 'assets/js/whx4.js';
+        /*$relJs = 'assets/js/whx4.js';
         $srcJs = plugins_url($relJs, __FILE__);
         $pathJs = plugin_dir_path(__FILE__) . $relJs;
     
@@ -114,7 +114,7 @@ add_action('wxc_pre_boot', function() {
             'in_footer' => true,
             'where'     => 'front',
             'autoload'  => true,
-        ];
+        ];*/
     
         return $assets;
     });
