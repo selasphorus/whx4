@@ -249,6 +249,17 @@ function whx4_post_image( array $args = [] ): string|int|null
     );
 }
 
+// TMP
+function get_author_img_id( int $postId ): string|int|null
+{
+    $activeSlugs = App::ctx()->getSettingsManager()->getActiveModuleSlugs();
+    if ( ! in_array( 'media', $activeSlugs, true ) ) {
+        return null;
+    }
+    
+    return atc\WHx4\Modules\Media\Utils\MediaDisplay::getAuthorImgId( $postId );
+}
+
 /**
  * Find image data associated with a post.
  *
