@@ -1146,7 +1146,8 @@ class MediaDisplay
      * This function previously lived in the sermons module and searched only for the sermon_author meta field value.
      * This version of the method is transitional, working towards a more generally-useful author id method
      */
-    private static function getAuthorImgId(int $postId): ?int
+    public static function getAuthorImgId(int $postId): ?int // made public only for transition until STC/SDG are fully OOP-ified
+    //private static function getAuthorImgId(int $postId): ?int
     {
         $imgId = null;
 		$postType = get_post_type($postId);
